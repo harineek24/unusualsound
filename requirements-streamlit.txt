@@ -1,0 +1,12 @@
+# Streamlit app dependencies (lighter than full requirements.txt)
+# Use this for Streamlit Community Cloud deployment
+
+streamlit>=1.30.0
+torch>=2.0.0
+numpy>=1.24.0
+librosa>=0.10.0
+soundfile>=0.12.0
+scipy>=1.11.0
+matplotlib>=3.7.0
+pyyaml>=6.0
+onnxruntime>=1.15.0

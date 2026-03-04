@@ -1,0 +1,53 @@
+# Anomaly Detection Configuration
+
+data:
+  dataset: "mimii"
+  machine_type: "fan"         # fan, pump, slider, valve
+  machine_id: "id_00"
+  sample_rate: 16000
+  duration: 10                # seconds per clip
+  data_dir: "data"
+
+features:
+  type: "mel_spectrogram"     # mel_spectrogram, mfcc, fft
+  n_fft: 1024
+  hop_length: 512
+  n_mels: 128
+  n_mfcc: 40
+  power: 2.0
+  # Frames to use per sample (crops spectrogram to fixed width)
+  max_frames: 313             # ~10s at sr=16000, hop=512
+
+model:
+  type: "conv1d_autoencoder"  # dense_autoencoder, conv1d_autoencoder
+  latent_dim: 32
+  encoder_channels: [128, 64, 32]
+  decoder_channels: [32, 64, 128]
+  kernel_size: 7
+  dropout: 0.1
+
+training:
+  epochs: 50
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  val_split: 0.1
+  patience: 10                # early stopping patience
+  seed: 42
+
+evaluation:
+  threshold_percentile: 95    # percentile of training errors for threshold
+  metrics: ["auc", "f1", "precision", "recall"]
+
+conversion:
+  onnx:
+    opset_version: 13
+  tflite:
+    quantize: true
+    quantization_type: "int8"  # int8, float16
+
+edge:
+  target_device: "cortex_m4"
+  flash_size_kb: 256
+  ram_size_kb: 64
+  target_latency_ms: 100

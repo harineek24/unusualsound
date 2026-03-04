@@ -1,0 +1,592 @@
+
+pytorch2.10.0+cu128:€à
+é
+input
+encoder_conv.0.weight
+encoder_conv.0.biasgetitemnode_Conv_42"Conv*
+group *
+pads@@ *
+auto_pad"NOTSET *
+strides@ *
+	dilations@ Jî
+	namespaceà: src.model.Conv1DAutoencoder/encoder_conv: torch.nn.modules.container.Sequential/encoder_conv.1: torch.nn.modules.batchnorm.BatchNorm1d/_native_batch_norm_legit_no_training: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÊ
+pkg.torch.onnx.class_hierarchy§['src.model.Conv1DAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm1d', 'aten._native_batch_norm_legit_no_training.default']JÀ
+pkg.torch.onnx.fx_node¥%_native_batch_norm_legit_no_training : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv1d, %p_encoder_conv_1_weight, %p_encoder_conv_1_bias, %b_encoder_conv_1_running_mean, %b_encoder_conv_1_running_var, 0.1, 1e-05), kwargs = {})Jl
+pkg.torch.onnx.name_scopesN['', 'encoder_conv', 'encoder_conv.1', '_native_batch_norm_legit_no_training']J•
+pkg.torch.onnx.stack_traceöFile "/home/user/anomalydetect/src/model.py", line 116, in forward
+    h = self.encoder_conv(x)         # (B, enc[-1], T)
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/container.py", line 253, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/batchnorm.py", line 194, in forward
+    return F.batch_norm(
+ö
+getitemrelu	node_relu"ReluJ¨
+	namespaceš: src.model.Conv1DAutoencoder/encoder_conv: torch.nn.modules.container.Sequential/encoder_conv.2: torch.nn.modules.activation.ReLU/relu: aten.relu.defaultJ¤
+pkg.torch.onnx.class_hierarchy['src.model.Conv1DAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']J„
+pkg.torch.onnx.fx_nodej%relu : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem,), kwargs = {})JL
+pkg.torch.onnx.name_scopes.['', 'encoder_conv', 'encoder_conv.2', 'relu']J¬
+pkg.torch.onnx.stack_traceFile "/home/user/anomalydetect/src/model.py", line 116, in forward
+    h = self.encoder_conv(x)         # (B, enc[-1], T)
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/container.py", line 253, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ò
+relu
+encoder_conv.4.weight
+encoder_conv.4.bias	getitem_3node_Conv_43"Conv*
+group *
+pads@@ *
+auto_pad"NOTSET *
+strides@ *
+	dilations@ Jð
+	namespaceâ: src.model.Conv1DAutoencoder/encoder_conv: torch.nn.modules.container.Sequential/encoder_conv.5: torch.nn.modules.batchnorm.BatchNorm1d/_native_batch_norm_legit_no_training_1: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÊ
+pkg.torch.onnx.class_hierarchy§['src.model.Conv1DAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm1d', 'aten._native_batch_norm_legit_no_training.default']JÄ
+pkg.torch.onnx.fx_node©%_native_batch_norm_legit_no_training_1 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv1d_1, %p_encoder_conv_5_weight, %p_encoder_conv_5_bias, %b_encoder_conv_5_running_mean, %b_encoder_conv_5_running_var, 0.1, 1e-05), kwargs = {})Jn
+pkg.torch.onnx.name_scopesP['', 'encoder_conv', 'encoder_conv.5', '_native_batch_norm_legit_no_training_1']J•
+pkg.torch.onnx.stack_traceöFile "/home/user/anomalydetect/src/model.py", line 116, in forward
+    h = self.encoder_conv(x)         # (B, enc[-1], T)
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/container.py", line 253, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/batchnorm.py", line 194, in forward
+    return F.batch_norm(
+„
+	getitem_3relu_1node_relu_1"ReluJª
+	namespaceœ: src.model.Conv1DAutoencoder/encoder_conv: torch.nn.modules.container.Sequential/encoder_conv.6: torch.nn.modules.activation.ReLU/relu_1: aten.relu.defaultJ¤
+pkg.torch.onnx.class_hierarchy['src.model.Conv1DAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Jˆ
+pkg.torch.onnx.fx_noden%relu_1 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_3,), kwargs = {})JN
+pkg.torch.onnx.name_scopes0['', 'encoder_conv', 'encoder_conv.6', 'relu_1']J¬
+pkg.torch.onnx.stack_traceFile "/home/user/anomalydetect/src/model.py", line 116, in forward
+    h = self.encoder_conv(x)         # (B, enc[-1], T)
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/container.py", line 253, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+ô
+relu_1
+encoder_conv.8.weight
+encoder_conv.8.bias	getitem_6node_Conv_44"Conv*
+group *
+pads@@ *
+auto_pad"NOTSET *
+strides@ *
+	dilations@ Jð
+	namespaceâ: src.model.Conv1DAutoencoder/encoder_conv: torch.nn.modules.container.Sequential/encoder_conv.9: torch.nn.modules.batchnorm.BatchNorm1d/_native_batch_norm_legit_no_training_2: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÊ
+pkg.torch.onnx.class_hierarchy§['src.model.Conv1DAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm1d', 'aten._native_batch_norm_legit_no_training.default']JÄ
+pkg.torch.onnx.fx_node©%_native_batch_norm_legit_no_training_2 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv1d_2, %p_encoder_conv_9_weight, %p_encoder_conv_9_bias, %b_encoder_conv_9_running_mean, %b_encoder_conv_9_running_var, 0.1, 1e-05), kwargs = {})Jn
+pkg.torch.onnx.name_scopesP['', 'encoder_conv', 'encoder_conv.9', '_native_batch_norm_legit_no_training_2']J•
+pkg.torch.onnx.stack_traceöFile "/home/user/anomalydetect/src/model.py", line 116, in forward
+    h = self.encoder_conv(x)         # (B, enc[-1], T)
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/container.py", line 253, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/batchnorm.py", line 194, in forward
+    return F.batch_norm(
+†
+	getitem_6relu_2node_relu_2"ReluJ«
+	namespace: src.model.Conv1DAutoencoder/encoder_conv: torch.nn.modules.container.Sequential/encoder_conv.10: torch.nn.modules.activation.ReLU/relu_2: aten.relu.defaultJ¤
+pkg.torch.onnx.class_hierarchy['src.model.Conv1DAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Jˆ
+pkg.torch.onnx.fx_noden%relu_2 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_6,), kwargs = {})JO
+pkg.torch.onnx.name_scopes1['', 'encoder_conv', 'encoder_conv.10', 'relu_2']J¬
+pkg.torch.onnx.stack_traceFile "/home/user/anomalydetect/src/model.py", line 116, in forward
+    h = self.encoder_conv(x)         # (B, enc[-1], T)
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/container.py", line 253, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+Å
+relu_2
+val_20	unsqueezenode_unsqueeze"	UnsqueezeJ}
+	namespacep: src.model.Conv1DAutoencoder/pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/unsqueeze: aten.unsqueeze.defaultJ‰
+pkg.torch.onnx.class_hierarchyg['src.model.Conv1DAutoencoder', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.unsqueeze.default']J‘
+pkg.torch.onnx.fx_nodew%unsqueeze : [num_users=1] = call_function[target=torch.ops.aten.unsqueeze.default](args = (%clone_2, -2), kwargs = {})J7
+pkg.torch.onnx.name_scopes['', 'pool', 'unsqueeze']J´
+pkg.torch.onnx.stack_trace•File "/home/user/anomalydetect/src/model.py", line 117, in forward
+    h_pool = self.pool(h).squeeze(2)  # (B, enc[-1])
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/pooling.py", line 1470, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+Ñ
+	unsqueeze
+val_23mean	node_mean"
+ReduceMean*
+noop_with_empty_axes  *
+keepdims Jo
+	namespaceb: src.model.Conv1DAutoencoder/pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/mean: aten.mean.dimJ€
+pkg.torch.onnx.class_hierarchy^['src.model.Conv1DAutoencoder', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.mean.dim']J‘
+pkg.torch.onnx.fx_nodew%mean : [num_users=1] = call_function[target=torch.ops.aten.mean.dim](args = (%unsqueeze, [-1, -2], True), kwargs = {})J2
+pkg.torch.onnx.name_scopes['', 'pool', 'mean']J´
+pkg.torch.onnx.stack_trace•File "/home/user/anomalydetect/src/model.py", line 117, in forward
+    h_pool = self.pool(h).squeeze(2)  # (B, enc[-1])
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/pooling.py", line 1470, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+¢
+mean
+val_20squeezenode_squeeze"SqueezeJu
+	namespaceh: src.model.Conv1DAutoencoder/pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/squeeze: aten.squeeze.dimJƒ
+pkg.torch.onnx.class_hierarchya['src.model.Conv1DAutoencoder', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.squeeze.dim']J†
+pkg.torch.onnx.fx_nodel%squeeze : [num_users=1] = call_function[target=torch.ops.aten.squeeze.dim](args = (%mean, -2), kwargs = {})J5
+pkg.torch.onnx.name_scopes['', 'pool', 'squeeze']J´
+pkg.torch.onnx.stack_trace•File "/home/user/anomalydetect/src/model.py", line 117, in forward
+    h_pool = self.pool(h).squeeze(2)  # (B, enc[-1])
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/pooling.py", line 1470, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+ª
+squeeze
+val_24	squeeze_1node_squeeze_1"SqueezeJF
+	namespace9: src.model.Conv1DAutoencoder/squeeze_1: aten.squeeze.dimJU
+pkg.torch.onnx.class_hierarchy3['src.model.Conv1DAutoencoder', 'aten.squeeze.dim']JŠ
+pkg.torch.onnx.fx_nodep%squeeze_1 : [num_users=1] = call_function[target=torch.ops.aten.squeeze.dim](args = (%squeeze, 2), kwargs = {})J/
+pkg.torch.onnx.name_scopes['', 'squeeze_1']J•
+pkg.torch.onnx.stack_tracewFile "/home/user/anomalydetect/src/model.py", line 117, in forward
+    h_pool = self.pool(h).squeeze(2)  # (B, enc[-1])
+–
+	squeeze_1
+fc_encode.weight
+fc_encode.biaslinearnode_linear"Gemm*
+beta  €? *
+transB *
+alpha  €? *
+transA  Jp
+	namespacec: src.model.Conv1DAutoencoder/fc_encode: torch.nn.modules.linear.Linear/linear: aten.linear.defaultJz
+pkg.torch.onnx.class_hierarchyX['src.model.Conv1DAutoencoder', 'torch.nn.modules.linear.Linear', 'aten.linear.default']J²
+pkg.torch.onnx.fx_node—%linear : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%squeeze_1, %p_fc_encode_weight, %p_fc_encode_bias), kwargs = {})J9
+pkg.torch.onnx.name_scopes['', 'fc_encode', 'linear']J®
+pkg.torch.onnx.stack_traceFile "/home/user/anomalydetect/src/model.py", line 118, in forward
+    z = self.fc_encode(h_pool)        # (B, latent_dim)
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+–
+linear
+fc_decode.weight
+fc_decode.biaslinear_1node_linear_1"Gemm*
+beta  €? *
+transB *
+alpha  €? *
+transA  Jr
+	namespacee: src.model.Conv1DAutoencoder/fc_decode: torch.nn.modules.linear.Linear/linear_1: aten.linear.defaultJz
+pkg.torch.onnx.class_hierarchyX['src.model.Conv1DAutoencoder', 'torch.nn.modules.linear.Linear', 'aten.linear.default']J±
+pkg.torch.onnx.fx_node–%linear_1 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%linear, %p_fc_decode_weight, %p_fc_decode_bias), kwargs = {})J;
+pkg.torch.onnx.name_scopes['', 'fc_decode', 'linear_1']Jª
+pkg.torch.onnx.stack_trace‹File "/home/user/anomalydetect/src/model.py", line 121, in forward
+    h_dec = self.fc_decode(z)         # (B, dec[0])
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+Ù
+linear_1
+val_24unsqueeze_1node_unsqueeze_1"	UnsqueezeJN
+	namespaceA: src.model.Conv1DAutoencoder/unsqueeze_1: aten.unsqueeze.defaultJ[
+pkg.torch.onnx.class_hierarchy9['src.model.Conv1DAutoencoder', 'aten.unsqueeze.default']J“
+pkg.torch.onnx.fx_nodey%unsqueeze_1 : [num_users=1] = call_function[target=torch.ops.aten.unsqueeze.default](args = (%linear_1, 2), kwargs = {})J1
+pkg.torch.onnx.name_scopes['', 'unsqueeze_1']J¤
+pkg.torch.onnx.stack_trace…File "/home/user/anomalydetect/src/model.py", line 122, in forward
+    h_dec = h_dec.unsqueeze(2).expand(-1, -1, T)  # (B, dec[0], T)
+Ç
+unsqueeze_1
+val_29expandnode_expand"ExpandJF
+	namespace9: src.model.Conv1DAutoencoder/expand: aten.expand.defaultJX
+pkg.torch.onnx.class_hierarchy6['src.model.Conv1DAutoencoder', 'aten.expand.default']J›
+pkg.torch.onnx.fx_node€%expand : [num_users=1] = call_function[target=torch.ops.aten.expand.default](args = (%unsqueeze_1, [-1, -1, 313]), kwargs = {})J,
+pkg.torch.onnx.name_scopes['', 'expand']J¤
+pkg.torch.onnx.stack_trace…File "/home/user/anomalydetect/src/model.py", line 122, in forward
+    h_dec = h_dec.unsqueeze(2).expand(-1, -1, T)  # (B, dec[0], T)
+ô
+expand
+decoder_conv.0.weight
+decoder_conv.0.bias	getitem_9node_Conv_45"Conv*
+group *
+pads@@ *
+auto_pad"NOTSET *
+strides@ *
+	dilations@ Jð
+	namespaceâ: src.model.Conv1DAutoencoder/decoder_conv: torch.nn.modules.container.Sequential/decoder_conv.1: torch.nn.modules.batchnorm.BatchNorm1d/_native_batch_norm_legit_no_training_3: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÊ
+pkg.torch.onnx.class_hierarchy§['src.model.Conv1DAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm1d', 'aten._native_batch_norm_legit_no_training.default']JÄ
+pkg.torch.onnx.fx_node©%_native_batch_norm_legit_no_training_3 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv1d_3, %p_decoder_conv_1_weight, %p_decoder_conv_1_bias, %b_decoder_conv_1_running_mean, %b_decoder_conv_1_running_var, 0.1, 1e-05), kwargs = {})Jn
+pkg.torch.onnx.name_scopesP['', 'decoder_conv', 'decoder_conv.1', '_native_batch_norm_legit_no_training_3']J•
+pkg.torch.onnx.stack_traceöFile "/home/user/anomalydetect/src/model.py", line 123, in forward
+    x_hat = self.decoder_conv(h_dec)  # (B, n_mels, T)
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/container.py", line 253, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/batchnorm.py", line 194, in forward
+    return F.batch_norm(
+„
+	getitem_9relu_3node_relu_3"ReluJª
+	namespaceœ: src.model.Conv1DAutoencoder/decoder_conv: torch.nn.modules.container.Sequential/decoder_conv.2: torch.nn.modules.activation.ReLU/relu_3: aten.relu.defaultJ¤
+pkg.torch.onnx.class_hierarchy['src.model.Conv1DAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Jˆ
+pkg.torch.onnx.fx_noden%relu_3 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_9,), kwargs = {})JN
+pkg.torch.onnx.name_scopes0['', 'decoder_conv', 'decoder_conv.2', 'relu_3']J¬
+pkg.torch.onnx.stack_traceFile "/home/user/anomalydetect/src/model.py", line 123, in forward
+    x_hat = self.decoder_conv(h_dec)  # (B, n_mels, T)
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/container.py", line 253, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+õ
+relu_3
+decoder_conv.4.weight
+decoder_conv.4.bias
+getitem_12node_Conv_46"Conv*
+group *
+pads@@ *
+auto_pad"NOTSET *
+strides@ *
+	dilations@ Jð
+	namespaceâ: src.model.Conv1DAutoencoder/decoder_conv: torch.nn.modules.container.Sequential/decoder_conv.5: torch.nn.modules.batchnorm.BatchNorm1d/_native_batch_norm_legit_no_training_4: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJÊ
+pkg.torch.onnx.class_hierarchy§['src.model.Conv1DAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm1d', 'aten._native_batch_norm_legit_no_training.default']JÄ
+pkg.torch.onnx.fx_node©%_native_batch_norm_legit_no_training_4 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv1d_4, %p_decoder_conv_5_weight, %p_decoder_conv_5_bias, %b_decoder_conv_5_running_mean, %b_decoder_conv_5_running_var, 0.1, 1e-05), kwargs = {})Jn
+pkg.torch.onnx.name_scopesP['', 'decoder_conv', 'decoder_conv.5', '_native_batch_norm_legit_no_training_4']J•
+pkg.torch.onnx.stack_traceöFile "/home/user/anomalydetect/src/model.py", line 123, in forward
+    x_hat = self.decoder_conv(h_dec)  # (B, n_mels, T)
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/container.py", line 253, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/batchnorm.py", line 194, in forward
+    return F.batch_norm(
+†
+
+getitem_12relu_4node_relu_4"ReluJª
+	namespaceœ: src.model.Conv1DAutoencoder/decoder_conv: torch.nn.modules.container.Sequential/decoder_conv.6: torch.nn.modules.activation.ReLU/relu_4: aten.relu.defaultJ¤
+pkg.torch.onnx.class_hierarchy['src.model.Conv1DAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']J‰
+pkg.torch.onnx.fx_nodeo%relu_4 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_12,), kwargs = {})JN
+pkg.torch.onnx.name_scopes0['', 'decoder_conv', 'decoder_conv.6', 'relu_4']J¬
+pkg.torch.onnx.stack_traceFile "/home/user/anomalydetect/src/model.py", line 123, in forward
+    x_hat = self.decoder_conv(h_dec)  # (B, n_mels, T)
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/container.py", line 253, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+Ê	
+relu_4
+decoder_conv.8.weight
+decoder_conv.8.biasoutputnode_conv1d_5"Conv*
+group *
+pads@@ *
+auto_pad"NOTSET *
+strides@ *
+	dilations@ Jª
+	namespaceœ: src.model.Conv1DAutoencoder/decoder_conv: torch.nn.modules.container.Sequential/decoder_conv.8: torch.nn.modules.conv.Conv1d/conv1d_5: aten.conv1d.defaultJ¡
+pkg.torch.onnx.class_hierarchy['src.model.Conv1DAutoencoder', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.conv.Conv1d', 'aten.conv1d.default']JÆ
+pkg.torch.onnx.fx_node«%conv1d_5 : [num_users=1] = call_function[target=torch.ops.aten.conv1d.default](args = (%clone_4, %p_decoder_conv_8_weight, %p_decoder_conv_8_bias, [1], [3]), kwargs = {})JP
+pkg.torch.onnx.name_scopes2['', 'decoder_conv', 'decoder_conv.8', 'conv1d_5']J´
+pkg.torch.onnx.stack_trace•File "/home/user/anomalydetect/src/model.py", line 123, in forward
+    x_hat = self.decoder_conv(h_dec)  # (B, n_mels, T)
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/container.py", line 253, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/conv.py", line 375, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+main_graph*[€Bencoder_conv.0.biasj!
+locationautoencoder.onnx.dataj
+offset0j
+length512p*œ@Bencoder_conv.4.biasJ€¢—Í¼öË¾ Ë…=õÍ;¿k“?]¿3Õñ=.ƒa>W¿6½_¾‰zè¾ÖmÝ>Ëè¤=‚	x>£t1?Èn ¿l ¿>ÚE¿|jc¾Ì ¼>š@Ï<¢œ<}<H<;U¶>ˆà-¿Ù[©>£n³<ÖR‰¾$|>w8>Î›&»¡Ž¿nç»³!Õ>ðCá>…³=5YÎ=U„½\0œ¾hýè=ˆc¬>ML¿2
+?I?>¤Ž<Ùy/>vÊ=ŒŽ¡>B@=![¾÷R{>Ïå³¼´R¬¾\Í–>ò“>‡®¨>X]>œ‰>u²ª>½V[>CÀ¿¿a»¯¿Ñ´$?*œ Bencoder_conv.8.biasJ€Â>Bš=æ¾Õå?H…¾…pö½¾_y¾í”à=Yˆ¹¾—¾Ë¿ ßš¾™çÚ¾õe3>–Á¾;‰¿ù:Ì¾ïµ=%Ö >¯Ä½ügA¾Äê=Ò=Þü‡¾äW©¾ ¶n¾9–>º1‚¾Ò(þ=uâ×<qWD¿n?*— Bfc_encode.biasJ€@²1¾¼pˆ½‚4Â½Äk=×†õ½ïË½Œ =žœ= B=Ë%=¬H`½d:ô½”´}=‹w ¾O4uº“¦'>‘0>”_X½-=½ÅŽ|½ ®ç=`êÂ<+OM=e¨>_‘H½«N<Ñ‘}<,X”½ìÖ.>8—=Ò–2=.¹Ë<*— Bfc_decode.biasJ€$/¾sù¹½Ñe½»[E¾ –»âdA>Ãì=Bý±<»/^>|*Á=hÝ=zÂJ;ªý&<A¼`=‰£¼wU0¼ïSE>qÓ$½ =_½rGy½Ì½ÀO¾ò)¯½î&½õ&ˆ:ã=c8¾RÄÓ½¤g >a8½z&='¾*œ@Bdecoder_conv.0.biasJ€>.f#¾g½­î”>«·,¾öÐ†¼NX‡»ôZÕ>üP˜¾EøÁ>cœa>Ûú ¼È"?QVý¾Žc>¬ö>»%><é'>ˆ0>1ñç>öu¿„¼³>úPP¾®>sJ‚>te£¾4}>>us¾é8€¾J	Ð=CÈ>ÐT<Ïü>É‰ ¿Fö€>õ™>/L³>¯èr>¬¾Ñ»kš>(ï¼]fS?øÓ;¾fô>ùËL>Àö•>¢â»:	?;›%?Öõ8>å?Â?Î¦>º¾¾Õ¶¾Þ“¾7¬ƒ=·½ÿ¢à>íz;?ó†á¾¶o¾È¬>h’8¾*]€Bdecoder_conv.4.biasj!
+locationautoencoder.onnx.dataj
+offset512j
+length512p*^€Bdecoder_conv.8.biasj!
+locationautoencoder.onnx.dataj
+offset1024j
+length512p*j€€Bencoder_conv.0.weightj!
+locationautoencoder.onnx.dataj
+offset583168j
+length458752p*i@€Bencoder_conv.4.weightj!
+locationautoencoder.onnx.dataj
+offset124416j
+length229376p*e @Bencoder_conv.8.weightj!
+locationautoencoder.onnx.dataj
+offset9728j
+length57344p*]  Bfc_encode.weightj!
+locationautoencoder.onnx.dataj
+offset1536j
+length4096p*]  Bfc_decode.weightj!
+locationautoencoder.onnx.dataj
+offset5632j
+length4096p*f@ Bdecoder_conv.0.weightj!
+locationautoencoder.onnx.dataj
+offset67072j
+length57344p*i€@Bdecoder_conv.4.weightj!
+locationautoencoder.onnx.dataj
+offset353792j
+length229376p*k€€Bdecoder_conv.8.weightj!
+locationautoencoder.onnx.dataj
+offset1041920j
+length458752p*Bval_23Jÿÿÿÿÿÿÿÿþÿÿÿÿÿÿÿ*&Bval_29J              9      *Bval_20Jþÿÿÿÿÿÿÿ*Bval_24J       ZÍ
+input
+
+
+batch_size
+€
+¹"=
+/pkg.torch.export.graph_signature.InputSpec.kind
+USER_INPUT"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"&
+!pkg.torch.onnx.original_node_namexb˜
+output
+
+
+batch_size
+€
+¹"?
+0pkg.torch.export.graph_signature.OutputSpec.kindUSER_OUTPUT"-
+!pkg.torch.onnx.original_node_nameconv1d_5j"
+encoder_conv.0.bias
+	
+€j!
+encoder_conv.4.bias
+
+
+@j!
+encoder_conv.8.bias
+
+
+ jÐ
+fc_encode.bias
+
+
+ "<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"5
+!pkg.torch.onnx.original_node_namep_fc_encode_biasjÐ
+fc_decode.bias
+
+
+ "<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"5
+!pkg.torch.onnx.original_node_namep_fc_decode_biasj!
+decoder_conv.0.bias
+
+
+@j"
+decoder_conv.4.bias
+	
+€jÛ
+decoder_conv.8.bias
+	
+€"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone":
+!pkg.torch.onnx.original_node_namep_decoder_conv_8_biasj-
+encoder_conv.0.weight
+
+€
+€
+j,
+encoder_conv.4.weight
+
+@
+€
+j+
+encoder_conv.8.weight
+
+ 
+@
+jØ
+fc_encode.weight
+
+ 
+ "<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"7
+!pkg.torch.onnx.original_node_namep_fc_encode_weightjØ
+fc_decode.weight
+
+ 
+ "<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"7
+!pkg.torch.onnx.original_node_namep_fc_decode_weightj+
+decoder_conv.0.weight
+
+@
+ 
+j,
+decoder_conv.4.weight
+
+€
+@
+jè
+decoder_conv.8.weight
+
+€
+€
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"<
+!pkg.torch.onnx.original_node_namep_decoder_conv_8_weightjR
+val_23
+
+
+"<
+$pkg.onnxscript.optimizer.folded_from['val_21', 'val_22']j\
+val_29
+
+
+"F
+$pkg.onnxscript.optimizer.folded_from['val_26', 'val_27', 'val_28']j
+val_20
+
+
+j
+val_24
+
+
+j)
+getitem
+
+
+batch_size
+€
+¹j&
+relu
+
+
+batch_size
+€
+¹j*
+	getitem_3
+
+
+batch_size
+@
+¹j'
+relu_1
+
+
+batch_size
+@
+¹j*
+	getitem_6
+
+
+batch_size
+ 
+¹j'
+relu_2
+
+
+batch_size
+ 
+¹j.
+	unsqueeze!
+
+
+batch_size
+ 
+
+¹j(
+mean 
+
+
+batch_size
+ 
+
+j'
+squeeze
+
+
+batch_size
+ 
+j%
+	squeeze_1
+
+
+batch_size
+ j"
+linear
+
+
+batch_size
+ j$
+linear_1
+
+
+batch_size
+ j+
+unsqueeze_1
+
+
+batch_size
+ 
+j'
+expand
+
+
+batch_size
+ 
+¹j*
+	getitem_9
+
+
+batch_size
+@
+¹j'
+relu_3
+
+
+batch_size
+@
+¹j,
+
+getitem_12
+
+
+batch_size
+€
+¹j(
+relu_4
+
+
+batch_size
+€
+¹‚×
+0pkg.torch.export.ExportedProgram.graph_signature¢
+# inputs
+p_encoder_conv_0_weight: PARAMETER target='encoder_conv.0.weight'
+p_encoder_conv_0_bias: PARAMETER target='encoder_conv.0.bias'
+p_encoder_conv_1_weight: PARAMETER target='encoder_conv.1.weight'
+p_encoder_conv_1_bias: PARAMETER target='encoder_conv.1.bias'
+p_encoder_conv_4_weight: PARAMETER target='encoder_conv.4.weight'
+p_encoder_conv_4_bias: PARAMETER target='encoder_conv.4.bias'
+p_encoder_conv_5_weight: PARAMETER target='encoder_conv.5.weight'
+p_encoder_conv_5_bias: PARAMETER target='encoder_conv.5.bias'
+p_encoder_conv_8_weight: PARAMETER target='encoder_conv.8.weight'
+p_encoder_conv_8_bias: PARAMETER target='encoder_conv.8.bias'
+p_encoder_conv_9_weight: PARAMETER target='encoder_conv.9.weight'
+p_encoder_conv_9_bias: PARAMETER target='encoder_conv.9.bias'
+p_fc_encode_weight: PARAMETER target='fc_encode.weight'
+p_fc_encode_bias: PARAMETER target='fc_encode.bias'
+p_fc_decode_weight: PARAMETER target='fc_decode.weight'
+p_fc_decode_bias: PARAMETER target='fc_decode.bias'
+p_decoder_conv_0_weight: PARAMETER target='decoder_conv.0.weight'
+p_decoder_conv_0_bias: PARAMETER target='decoder_conv.0.bias'
+p_decoder_conv_1_weight: PARAMETER target='decoder_conv.1.weight'
+p_decoder_conv_1_bias: PARAMETER target='decoder_conv.1.bias'
+p_decoder_conv_4_weight: PARAMETER target='decoder_conv.4.weight'
+p_decoder_conv_4_bias: PARAMETER target='decoder_conv.4.bias'
+p_decoder_conv_5_weight: PARAMETER target='decoder_conv.5.weight'
+p_decoder_conv_5_bias: PARAMETER target='decoder_conv.5.bias'
+p_decoder_conv_8_weight: PARAMETER target='decoder_conv.8.weight'
+p_decoder_conv_8_bias: PARAMETER target='decoder_conv.8.bias'
+b_encoder_conv_1_running_mean: BUFFER target='encoder_conv.1.running_mean' persistent=True
+b_encoder_conv_1_running_var: BUFFER target='encoder_conv.1.running_var' persistent=True
+b_encoder_conv_1_num_batches_tracked: BUFFER target='encoder_conv.1.num_batches_tracked' persistent=True
+b_encoder_conv_5_running_mean: BUFFER target='encoder_conv.5.running_mean' persistent=True
+b_encoder_conv_5_running_var: BUFFER target='encoder_conv.5.running_var' persistent=True
+b_encoder_conv_5_num_batches_tracked: BUFFER target='encoder_conv.5.num_batches_tracked' persistent=True
+b_encoder_conv_9_running_mean: BUFFER target='encoder_conv.9.running_mean' persistent=True
+b_encoder_conv_9_running_var: BUFFER target='encoder_conv.9.running_var' persistent=True
+b_encoder_conv_9_num_batches_tracked: BUFFER target='encoder_conv.9.num_batches_tracked' persistent=True
+b_decoder_conv_1_running_mean: BUFFER target='decoder_conv.1.running_mean' persistent=True
+b_decoder_conv_1_running_var: BUFFER target='decoder_conv.1.running_var' persistent=True
+b_decoder_conv_1_num_batches_tracked: BUFFER target='decoder_conv.1.num_batches_tracked' persistent=True
+b_decoder_conv_5_running_mean: BUFFER target='decoder_conv.5.running_mean' persistent=True
+b_decoder_conv_5_running_var: BUFFER target='decoder_conv.5.running_var' persistent=True
+b_decoder_conv_5_num_batches_tracked: BUFFER target='decoder_conv.5.num_batches_tracked' persistent=True
+x: USER_INPUT
+
+# outputs
+conv1d_5: USER_OUTPUT
+‚J
+2pkg.torch.export.ExportedProgram.range_constraints{s77: VR[0, int_oo]}B
+ 
