@@ -2,9 +2,7 @@
 
 An end-to-end anomaly detection system for industrial equipment — from raw audio signal processing to edge-optimized model deployment. Built for detecting abnormal machine sounds in real-time on resource-constrained microcontrollers.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/harineek24/unusualsound/blob/main/notebooks/anomaly_detection_demo.ipynb)
 
-**[Try the Interactive Demo →](#interactive-demo)** Upload audio, see spectrograms live, and watch the model score anomalies in real time.
 
 ## Problem Statement
 
@@ -132,12 +130,7 @@ The app lets you:
 > The app works in **demo mode** out of the box with an untrained model and synthetic samples.
 > Train a real model with `python run_pipeline.py` for accurate anomaly detection.
 
-#### Deploy to Streamlit Community Cloud (Free)
 
-1. Fork this repo to your GitHub account
-2. Go to [share.streamlit.io](https://share.streamlit.io)
-3. Create a new app pointing to `streamlit_app.py`
-4. Deploy — `requirements.txt` is auto-detected by Streamlit Cloud
 
 ### Option 2: Google Colab
 
